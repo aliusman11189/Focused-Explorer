@@ -1,0 +1,66 @@
+{
+  "name": "focus-folder-mode",
+  "displayName": "Focus Folder Mode",
+  "description": "Adds a Focus Folder Mode to the Explorer to temporarily show only a selected folder and its children.",
+  "version": "0.0.1",
+  "publisher": "your-publisher",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:focusFolder.focus",
+    "onCommand:focusFolder.exit",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "focusFolder.focus",
+        "title": "Focus on this folder",
+        "category": "Focus Folder"
+      },
+      {
+        "command": "focusFolder.exit",
+        "title": "Exit Focus Mode",
+        "category": "Focus Folder"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "focusFolder.focus",
+          "group": "navigation",
+          "when": "explorerResourceIsFolder && !focusFolder.focusModeActive"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "focusFolder.focus",
+          "when": "!focusFolder.focusModeActive"
+        },
+        {
+          "command": "focusFolder.exit",
+          "when": "focusFolder.focusModeActive"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "echo \"No tests specified\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.6.0",
+    "vsce": "^2.15.0"
+  }
+}
+

@@ -1,0 +1,22 @@
+---
+description: Always use pnpm instead of npm or yarn for package management commands in this project.
+alwaysApply: true
+---
+
+# Prefer pnpm over npm
+
+- Use **pnpm** for all dependency installation and script running.
+- Avoid using `npm` or `yarn` commands in this project unless explicitly required by external tooling.
+
+## Examples
+
+```bash
+# ❌ Avoid
+npm install
+npm run compile
+
+# ✅ Prefer
+pnpm install
+pnpm run compile
+```
+
