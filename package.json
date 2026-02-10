@@ -3,8 +3,12 @@
   "displayName": "Focus Folder Mode",
   "description": "Adds a Focus Folder Mode to the Explorer to temporarily show only a selected folder and its children.",
   "version": "0.0.1",
-  "publisher": "your-publisher",
+  "publisher": "aliusman11189",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aliusman11189/focus-folder-mode.git"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
